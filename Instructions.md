@@ -3,7 +3,7 @@
 Notes:
 * `CC` stays for Condition Codes. There are three 1-bit Condition Codes, **n**egative, **z**ero and **p**ositive. Only one of them can be set at a given time.
 * Instructions tagged with <sup>+</sup> modify the Condition Codes, which are checked by the `BR` operations
-* Explicit numbers are always prefixed with `#`.
+* Explicit numbers are always prefixed with `#` if decimal, `#x` if hexadecimal.
 * `SE(X)` means *sign-extend X to 16 bit*, extending the MSB to preserve the sign to the "newly added" bits.
   * *Example:*<br>
     `0b10011` is sign-extended to `0b1111111111110011`, preserving its negative value -13.
@@ -55,3 +55,12 @@ Calling explicit TRAP instruction with `TRAP #xtrapv8` is forbidden by the proje
 | `IN`      | `TRAP #x23`         |
 | `PUTSP`   | `TRAP #x24`         |
 | `HALT`    | `TRAP #x25`         |
+
+### Pseudo operations
+
+In order to make the developer life easier, some pseudo-operations are given.
+
+| Pseudo-op | Description |
+| --------- | ----------- |
+| `.ORIG #xadd` | Tells where to start storing the object code. Usual value is `#x3000`, the user space starting address |
+| `LABEL .FILL #val` | Place the value `val` at the address represented by `LABEL` |
