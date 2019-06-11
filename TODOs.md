@@ -10,9 +10,11 @@
   - [ ] How to make a `NEG`
   - [ ] How to make a `SUB`
   - [ ] How to multiply
-    - [ ] Multiply using _shift and addition_
+    - [x] Multiply using _shift and addition_
+    - [ ] Check if it works
   - [ ] How to divide
-    - [ ] Divide using _long division_
+    - [x] Divide using _long division_
+    - [ ] Check if it works
 
 ## Code
 
@@ -39,4 +41,9 @@
   ADD Rx Rx Rz
   ````
 - [ ] Add a `SUB Rx Ry #imm5` operation. This could be achieved through the assembler translating it into `ADD Rx Ry #-imm5`
-- [ ] Add a `SUB Rx Ry Rz` operation. This could be achieved via setting 
+- [ ] Add `INC Rx` and `DEC Rx` operation. These are just aliases for `ADD Rx Rx #1` and `ADD Rx Rx #-1`
+- [ ] Add a `NEG Rx Ry` operation. We can use the 6 LSB of the operation (again, sounds fishy) or let the assembler do:
+  ````
+  NOT Rx Ry
+  ADD Rx Rx #1
+  ````
