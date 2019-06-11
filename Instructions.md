@@ -47,7 +47,11 @@ Notes:
 
 Calling explicit TRAP instruction with `TRAP #xtrapv8` is forbidden by the project assembler. Specific TRAP instructions are given on its behalf. The assembler will take care of translating each specific TRAP instruction in the corresponding `TRAP #xtrapv8` and subsequently into machine code.
 
-GETC, OUT, PUTS, IN, PUTSP, HALT,
-| TRAP call | Equivalent assembly | Machine code |
-| --------- | ------------------- | ------------ |
-| 
+| TRAP call | Equivalent assembly |
+| --------- | ------------------- |
+| `GETC`    | `TRAP #x20`         |
+| `OUT`     | `TRAP #x21`         |
+| `PUTS`    | `TRAP #x22`         |
+| `IN`      | `TRAP #x23`         |
+| `PUTSP`   | `TRAP #x24`         |
+| `HALT`    | `TRAP #x25`         |
