@@ -1,6 +1,12 @@
 # Instruction set
 
-Notes:
+1. [Notes](#notes)
+1. [Assembly](#assembly)
+   1. [Assembly Instructions Cheatsheet](#assembly-instructions-cheatsheet)
+   1. [TRAPs](#traps)
+   1. [Pseudo operations](#pseudo-operations)
+
+## Notes
 * `CC` stays for Condition Codes. There are three 1-bit Condition Codes, **n**egative, **z**ero and **p**ositive. Only one of them can be set at a given time.
 * Instructions tagged with <sup>+</sup> modify the Condition Codes, which are checked by the `BR` operations
 * Explicit numbers are always prefixed with `#` if decimal, `#x` if hexadecimal.
@@ -14,7 +20,9 @@ Notes:
 * `PC` is the Program Counter, the register where the current instruction address is stored. Sometimes the pseudo-code needs to explicitly refer to this.
 * Only registers from `R0` to `R7` are addressable. Moreover, `R7` can be used or modified implicitly by `RET`, `TRAP`, `JSR` and `JSRR` and `R6` can be used and modified by `RTI`
 
-## Assembly Instructions Cheatsheet
+## Assembly
+
+### Assembly Instructions Cheatsheet
 
 [comment]: # (Those &nbsp; are awful but they're the only way to avoid line wrapping of the code blocks)
 
@@ -64,3 +72,7 @@ In order to make the developer life easier, some pseudo-operations are given.
 | --------- | ----------- |
 | `.ORIG #xadd` | Tells where to start storing the object code. Usual value is `#x3000`, the user space starting address |
 | `LABEL .FILL #val` | Place the value `val` at the address represented by `LABEL` |
+| `LABEL .BLKW #cnt` | Reserve `cnt` memory locations for data the address represented by LABEL |
+| `LABEL .STRINGZ "<str>"` | Place a null-terminated string <str> starting at the address represented by LABEL |
+| `NAME .ALIAS Rx | _TODO_: Considers `NAME` as an alias for the register `Rx` |
+| `.END` | Tells the assembler to stop assembling the code |
