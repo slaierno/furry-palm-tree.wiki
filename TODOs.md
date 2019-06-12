@@ -15,10 +15,12 @@
   - [ ] How to divide
     - [x] Divide using _long division_
     - [ ] Check if it works
+    - [ ] Optimize it?
 
 ## Code
 
 - [ ] Complete the assembler
+   - [ ] Parse labels inline with instructions
    - [ ] Add the `.ALIAS` pseudo-op
 - [ ] Complete and test the video hardware
 - [ ] Test different build target, at least Linux, Windows and Android
