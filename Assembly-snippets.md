@@ -50,11 +50,12 @@ DIV
       FOUND
         ADD R0 R0 1
         ADD R1 R4 0
+        SKIP
         ADD R4 R3 R2
         BRz DONE
         RSHFA R3 R3 #1
         BR NEXT
   ERROR
-  ADD R0 R0 #-1
+  ADD R0 R2 #-1
   DONE
 ```
