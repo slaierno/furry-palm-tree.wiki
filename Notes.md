@@ -12,7 +12,7 @@ Input hardware should be real-time speed. Reserve some memory address to read a 
 
 Provide an internal ROM? Hard-code that into the VM?
 
-Accessing "cartridges"? How big can they be? Like...128MiB?
+Accessing "cartridges"? How big can they be? Like...32MiB?
 
 That's embarassing but...how should I address the external storage? Never thought about it...
 
