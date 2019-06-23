@@ -21,6 +21,7 @@
 
 - [ ] Complete the assembler
    - [ ] Parse labels inline with instructions
+   - [ ] Allow forward-declared labels
    - [ ] Add the `.ALIAS` pseudo-op
 - [ ] Complete and test the video hardware
 - [ ] Test different build target, at least Linux, Windows and Android
