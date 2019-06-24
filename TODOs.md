@@ -5,7 +5,7 @@
 - [ ] Add a wiki page for machine code
 - [ ] Add a wiki page for how the assembler works
 - [ ] Update the wiki with some tutorials
-  - [ ] How to make a `XOR`
+  - [ ] ~~How to make a `XOR`~~
   - [ ] How to make a `OR`
   - [ ] How to make a `NEG`
   - [ ] How to make a `SUB`
@@ -45,8 +45,6 @@
   ````
 - [ ] Add a `SUB Rx Ry #imm5` operation. This could be achieved through the assembler translating it into `ADD Rx Ry #-imm5`
 - [ ] Add `INC Rx` and `DEC Rx` operation. These are just aliases for `ADD Rx Rx #1` and `ADD Rx Rx #-1`
-- [ ] Add a `NEG Rx Ry` operation. We can use the 6 LSB of the operation (again, sounds fishy) or let the assembler do:
-  ````
-  NOT Rx Ry
-  ADD Rx Rx #1
-  ````
+- [ ] Add a `XOR Rx Ry Rz` and a `XOR Rx Ry #imm5` operation. The `NOT Rx Ry` operation can be interpreted as a `XOR Rx Ry #x1F`
+   - [x] Add VM support
+   - [ ] Add assembly support
