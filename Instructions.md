@@ -48,6 +48,9 @@
 | `STI Rx LABEL` | `mem[mem[LABEL]] := Rx` | Store `Rx` at the address stored in `LABEL`|
 | `STR Rx Ry #off6` | `mem[Rx + SE(off6)] := Rx` | Stores `Rx` at the address `Rx + off6` |
 | ~~`TRAP #xtrapv8`~~* | ~~`R7 := PC`<br>`goto ZE(trapv8)`~~ | ~~Stores the PC into `R7` and jumps to the system call at the zero-extended address `trapv8`~~|
+| `LSHF Rx Ry #imm4`<sup>+</sup> |  `Rx := Ry << imm4` | Does the left shift of `Ry` by `imm4` bits and stores it into `Rx`|
+| `RSHFA Rx Ry #imm4`<sup>+</sup> |  `Rx := Ry >> imm4` | Does the arithmetic right shift of `Ry` by `imm4` bits and stores it into `Rx`|
+| `RSHFL Rx Ry #imm4`<sup>+</sup> |  `Rx := Ry >>> imm4` | Does the logic right shift of `Ry` by `imm4` bits and stores it into `Rx`|
 
 \*TRAP assembly is disabled in favour of using specific TRAP codes.
 
@@ -74,5 +77,5 @@ In order to make the developer life easier, some pseudo-operations are given.
 | `LABEL .FILL #val` | Place the value `val` at the address represented by `LABEL` |
 | `LABEL .BLKW #cnt` | Reserve `cnt` memory locations for data the address represented by LABEL |
 | `LABEL .STRINGZ "<str>"` | Place a null-terminated string <str> starting at the address represented by LABEL |
-| `NAME .ALIAS Rx | _TODO_: Considers `NAME` as an alias for the register `Rx` |
+| `NAME .ALIAS Rx` | _TODO_: Considers `NAME` as an alias for the register `Rx` |
 | `.END` | Tells the assembler to stop assembling the code |
