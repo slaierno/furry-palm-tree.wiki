@@ -1,4 +1,27 @@
-# Base operations
+# Basic arithmetical operations
+
+## Negative number
+```
+;Performs R0:=-R1
+NOT R0 R1
+ADD R0 R0 #1
+```
+
+## Subtraction
+```
+;Performs R0:=R1-R2
+NOT R0 R2
+ADD R0 R0 #1
+ADD R0 R0 R1
+```
+
+## Bitwise OR
+```
+;Performs R0:=R1^R2
+AND R0 R1 R2
+XOR R0 R0 R1
+XOR R0 R0 R2
+```
 
 # Shift and add multiplication
 
