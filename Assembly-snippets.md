@@ -79,7 +79,56 @@ MUL
 
 # Long division
 
-This should still be tested
+Long binary division is the binary version of the decimal pen-and-paper long division. Let's try to do _147/13_ in binary (_0b1001011/0b1101_):
+```
+10010011|1101
+```
+We shift left the divisor as much as possible keeping it lower than the dividend (we mark with an underscore `_` the trailing 0s):
+```
+10010011|1101
+ 1101___|
+```
+We can then subtract the shifted divisor from the dividend, which will give us a *remainder*. Every time we perform a subtraction, we add 1 to the quotient (underneath the divisor):
+```
+10010011|1101
+ 1101___|
+--------+----
+  101011|1
+```
+If the shifted divisor is greater than the remainder, we shift it right until it becames again lower than the remainder. Every time we perform a right shift, we perform a right shift (or add a trailing 0) to the quotient (every divisor left-shift is indicated with a `>`).
+```
+10010011|1101
+ 1101___|
+--------+----
+  101011|1
+ >>1101_|100
+```
+In this example we need to subtract again the shifted divisor from the remainder, adding 1 to the quotient:
+```
+10010011|1101
+ 1101___|
+--------+----
+  101011|1
+ >>1101_|100
+  ------+----
+   10001|101
+```
+And then again, another left-shift to the divisor and another subtraction:
+```
+10010011|1101
+ 1101___|
+--------+----
+  101011|1
+ >>1101_|100
+  ------+----
+   10001|101
+   >1101|1010
+   -----+----
+     100|1011
+```
+We can stop when the remainder is lower than the divisor or, equivalently, if the shifted divisor is equal to the divisor.
+
+The assembly code is the following:
 
 ```
 ;Performs R0:=R1/R2 and R1:=R1%R2
@@ -88,30 +137,43 @@ This should still be tested
 ;Consumes both R1 and R2
 ;Uses R3 and R4
 DIV
-  AND R0 R0 & 0
-  ADD R2 R2 #0
-  BRz ERROR
+  AND R0 R0 #0
   NOT R3 R2
-  ADD R3 R3 #1
-  SHIFT
+  ADD R3 R3 #1 ;R3 is now -R2, 
+               ;this because we do not have a SUB operation, 
+               ;so we shift the negative divisor left and 
+               ;right and add it instead of subtracting it
+  BRz ERROR ;We cannot divide by 0. Note that (~0+1)==0
+  SHIFT ;We shift the divisor up to the highest lower-than-dividend value
+        ;Remember that R3 is the -R2 and every subtraction is an ADD
     LSHF R3 R3 #1
     ADD R4 R1 R3
     BRp SHIFT
-    BRz FOUND
-    RSHFA R3 R3 1
-    NEXT
-      LSHF R0 R0 #1
-      ADD R4 R1 R3
-      BRn SKIP
-      FOUND
-        ADD R0 R0 1
-        ADD R1 R4 0
-        SKIP
-        ADD R4 R3 R2
-        BRz DONE
-        RSHFA R3 R3 #1
-        BR NEXT
+    BRz FOUND ;If we are lucky, we do not need to shift back because
+              ;the shift divisor is exactly the dividend.
+              ;We can also skip a some instructions, because
+              ;R4 already holds R1+R3
+    RSHFA R3 R3 #1 ;Shift back right because we shifted R3 until it
+                   ;was greater than R1 to check if it was the last
+                   ;possible shift
+  NEXT
+    LSHF R0 R0 #1  ;Shift left the quotient. At the first cycle it shifts a 0, so it's non-effective
+    ADD R4 R1 R3   ;If the shifted divisor is greater than the dividend/remainder...
+    BRn SKIP       ;..don't add 1 to the quotient and don't update the remainder
+  FOUND
+    ADD R0 R0 #1   ;Add 1 to the quotient
+    ADD R1 R4 #0   ;Update the dividend/remainder with the subtraction result
+  SKIP ;can this skip be moved below "BRz DONE"?
+    ADD R4 R3 R2   ;If the shifted divisor is equal to the divisor itself...
+    BRz DONE       ;We are done, R0 is the quotient and R1 is the remainder
+    RSHFA R3 R3 #1 ;Otherwise, begin shifting right R3...
+    BR NEXT        ;...(we will shift left the quotient after the branch)
   ERROR
-  ADD R0 R2 #-1
+  ADD R0 R2 #-1    ;return -1 in case of error...?
   DONE
 ```
+
+TODOs and improvements:
+ - [ ] Provide a version which handle negative dividend/divisor
+ - [ ] Check if the `SKIP` label can be moved further down
+ - [ ] If _R1/R2_ is a power of 2, we can make some optimisation, but that would slow down the overall process if it's _not_ a power of 2. Should we provide something?
