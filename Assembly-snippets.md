@@ -22,7 +22,38 @@ AND R0 R1 R2
 XOR R0 R0 R1
 XOR R0 R0 R2
 ```
+The OR is quite an interesting operation. If we do not want to store the result but just to perform a logical-OR-based branch, this could be achieved by testing the XOR and _then_ the AND only if the XOR fails. In other words, if we do not use R0, this code:
 
+```
+AND R0 R1 R2
+XOR R0 R0 R1
+XOR R0 R0 R2
+BRnp LABEL
+```
+
+Is functionally identical to this
+
+```
+XOR R0 R1 R2
+BRnp LABEL
+AND R0 R1 R2
+BRnp LABEL
+```
+
+Another thing to be considered is that we can use this method to store _logical_ OR (not bitwise!):
+
+```
+XOR R0 R1 R2
+BRnp DONE
+AND R0 R1 R2
+DONE
+```
+
+At the `DONE` position, we will have into `R0` a non-zero value if one between R1 and R2 is non-zero. The explanation is quite simple.
+ - `XOR R0 R1 R2` can result to 0 if and only if `R1` and `R2` hold the same value. 
+    - If they were different, they could have not been both 0 (otherwise, the would have been _equal_, which is the opposite of _different_). Therefore, R0 now holds a non-zero value and `BRnp DONE` will skip to done with a logical _TRUE_ into `R0`.
+    - If they are equal, though, we go to the next instruction...
+ - Now, if `R1` and `R2` are equal, remember that doing the and between the same value just returns the value itself. Which is also the logical OR between a value and itself (remember that _A AND A = A_ and _A OR A = A_). Incidentally, this is _also_ the bitwise OR, but don't rely on that, because if we skipped after the `XOR`, `R0` _will *not*_ hold the bitwise OR.
 # Shift and add multiplication
 
 ```
