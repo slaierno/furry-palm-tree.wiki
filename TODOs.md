@@ -5,8 +5,8 @@
 - [ ] Add a wiki page for machine code
 - [ ] Add a wiki page for how the assembler works
 - [ ] Update the wiki with some tutorials
-  - [ ] ~~How to make a `XOR`~~
-  - [ ] How to make a `OR`
+  - [x] ~~How to make a `XOR`~~
+  - [x] ~~How to make a `OR`~~
   - [ ] How to make a `NEG`
   - [ ] How to make a `SUB`
   - [ ] How to multiply
