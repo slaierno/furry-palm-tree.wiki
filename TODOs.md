@@ -20,8 +20,9 @@
 ## Code
 
 - [ ] Complete the assembler
+   - [x] Validate labels inline with instructions
    - [ ] Parse labels inline with instructions
-   - [ ] Allow forward-declared labels
+   - [x] Allow forward-declared labels
    - [ ] Add the `.ALIAS` pseudo-op
 - [ ] Complete and test the video hardware
 - [ ] Test different build target, at least Linux, Windows and Android
