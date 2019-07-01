@@ -33,6 +33,8 @@
 | `ADD Rx Ry #imm5`<sup>+</sup> | `Rx := Ry + SE(imm5)` | Sums `Ry` and `imm5` and stores the result into `Rx` |
 | `AND Rx Ry Rz`<sup>+</sup> | `Rx := Ry & Rz` | Does bitwise AND between `Ry` and `Rz` and stores the result into `Rx` |
 | `AND Rx Ry #imm5`<sup>+</sup> | `Rx := Ry & SE(imm5)` | Does bitwise AND between `Ry` and `imm5` and stores the result into `Rx` |
+| `XOR Rx Ry Rz`<sup>+</sup> | `Rx := Ry ^ Rz` | Does bitwise XOR between `Ry` and `Rz` and stores the result into `Rx` |
+| `XOR Rx Ry #imm5`<sup>+</sup> | `Rx := Ry ^ SE(imm5)` | Does bitwise XOR between `Ry` and `imm5` and stores the result into `Rx` |
 | `BR[nzp] LABEL` | `if(CC=[nzp]) goto LABEL` | Jumps to `LABEL` if one of the indicated CC is set to 1. Note that `BR` equals `BRnzp`.|
 | `JMP Rx` | `goto Rx` | Jumps to the instruction at the address contained into `Rx`|
 | `RET` | `goto R7` | Jumps to the instruction at the address contained into `R7`|
