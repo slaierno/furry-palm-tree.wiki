@@ -9,12 +9,12 @@
   - [x] How to make a `OR`
   - [x] How to make a `NEG`
   - [x] How to make a `SUB`
-  - [ ] How to multiply
+  - [x] How to multiply
     - [x] Multiply using _shift and addition_
-    - [ ] Check if it works
-  - [ ] How to divide
+    - [x] Check if it works
+  - [x] How to divide
     - [x] Divide using _long division_
-    - [ ] Check if it works
+    - [x] Check if it works
     - [ ] Optimize it?
 
 ## Code
