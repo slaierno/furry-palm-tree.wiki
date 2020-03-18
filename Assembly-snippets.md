@@ -77,6 +77,44 @@ MUL
   DONE
 ```
 
+# Addition with overflow
+
+TODO: TEST THIS
+
+While this computer does not have support for overflow, it is quite easy to check if that happens after an `ADD` instruction.
+
+## Store overflow state into CC
+
+```
+;Performs R0:=R1+R2, CC:=n if ADD overflowed
+;Uses R3
+;4-5 instruction per addition
+ADD R0 R1 R2 ;R0:=R1+R2
+XOR R3 R1 R2 ;MSB of R1^R2 is 1 if R1 and R2 have opposite sign
+             ;In this case, overflow can not happen
+BRn NEG_XOR
+XOR R3 R0 R1 ;MSB of R0^R1 is 0 if R0 and R1 have the same sign
+             ;In this case, overflow did not happen
+BR  DONE
+NEG_XOR
+NEG R3 R3    ;We negate R3 so that we have CC=[zp] when overflow
+             ;did not happen
+DONE
+
+;Equivalent version, different branch order
+ADD R0 R1 R2 ;R0:=R1+R2
+XOR R3 R1 R2 ;MSB of R1^R2 is 1 if R1 and R2 have opposite sign
+             ;In this case, overflow can not happen
+BRzp CHECK_OVF
+NEG R3 R3    ;We negate R3 so that we have CC=[zp] when overflow
+             ;did not happen
+BR DONE
+CHECK_OVF
+XOR R3 R0 R1 ;MSB of R0^R1 is 0 if R0 and R1 have the same sign
+             ;In this case, overflow did not happen
+DONE
+```
+
 # Long division
 
 Long binary division is the binary version of the decimal pen-and-paper long division. Let's try to do _147/13_ in binary (_0b1001011/0b1101_):
