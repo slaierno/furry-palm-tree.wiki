@@ -76,7 +76,7 @@ In order to make the developer life easier, some pseudo-operations are given.
 | --------- | ----------- |
 | `.ORIG #xadd` | Tells where to start storing the object code. Usual value is `#x3000`, the user space starting address |
 | `LABEL .FILL #val` | Place the value `val` at the address represented by `LABEL` |
-| `LABEL .BLKW #cnt [#val]` | Reserve `cnt` memory locations for data the address represented by LABEL and optionally initialize every memory word with `#val`. |
+| `LABEL .BLKW #cnt [#val]` | Reserve `cnt` memory locations for data the address represented by LABEL and optionally initialize every memory word with `val`. |
 | `LABEL .STRINGZ "<str>"` | Place a null-terminated string <str> starting at the address represented by LABEL |
 | `NAME .ALIAS Rx` | _TODO_: Considers `NAME` as an alias for the register `Rx` |
 | `.END` | Tells the assembler to stop assembling the code |
